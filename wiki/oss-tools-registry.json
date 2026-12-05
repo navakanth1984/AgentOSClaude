@@ -36,6 +36,8 @@
     {"id": "every-app", "category": "dev", "kind": "repo", "path": "D:/navakanth001/tools/every-app", "upstream": "every-app/every-app", "use_for": "Self-hosted business apps platform (same org as open-seo). MIT"},
     {"id": "freellmapi", "category": "agents", "kind": "repo", "path": "D:/navakanth001/tools/freellmapi", "upstream": "tashfeenahmed/freellmapi", "use_for": "Upstream of the free-llm-api skill: pooled free tiers behind one /v1. MIT. Throwaway/non-private prompts only (free tiers may train on inputs)"},
     {"id": "claude-code-game-studios", "category": "agents", "kind": "repo", "path": "D:/navakanth001/tools/Claude-Code-Game-Studios", "upstream": "Donchitos/Claude-Code-Game-Studios", "use_for": "49-agent game dev studio. MIT. Install per game project only, not globally (context cost)"},
+    {"id": "plannotator", "category": "quality", "kind": "repo", "path": "D:/navakanth001/tools/plannotator", "upstream": "backnotprop/plannotator", "use_for": "Visually review/annotate a coding agent's plan before it executes (plan-audit gate). Apache-2.0 OR MIT"},
+    {"id": "ag-ui", "category": "agents", "kind": "repo", "path": "D:/navakanth001/tools/ag-ui", "upstream": "ag-ui-protocol/ag-ui", "use_for": "Agent-User Interaction protocol: stream agent state/events into a frontend. MIT. Use when building agent UIs"},
 
     {"id": "mcp-notebooklm", "category": "mcp", "kind": "mcp", "config": "repo", "server": "notebooklm", "use_for": "Push notes/transcripts into NotebookLM"},
     {"id": "mcp-firecrawl", "category": "mcp", "kind": "mcp", "config": "repo", "server": "firecrawl", "use_for": "Web search/crawl to clean markdown"},
