@@ -198,3 +198,5 @@
 2026-11-18 — Added OSS Tools Registry (wiki/oss-tools.md, wiki/oss-tools-registry.json) + scripts/oss_doctor.py; baseline 19/34 usable; doctor flags literal secrets in tracked .mcp.json.
 
 2026-11-21 — Registered 4 OSS repos vetted from the "9 free GitHub repos" video (slop-monster, power-design, astryx, claude-code-game-studios; all MIT, licenses checked via GitHub API). Shallow-cloned to D:/navakanth001/tools; doctor: 3 READY, astryx NEEDS_DEPS (npm install pending); total 26/38 usable.
+
+2026-12-05 — Validated 13 repos from a "Top 10 + bonus GitHub repos" list via GitHub API (all real, active, permissive). Registered plannotator (Apache-2.0 OR MIT) and ag-ui (MIT), shallow-cloned to D:/navakanth001/tools; doctor: both NEEDS_DEPS (npm install deferred until used); total 26/40 usable. Already present: last30days, open-code-review, chrome-devtools-mcp, Stitch MCP, astryx. Deferred: n8n-io/nod (2.5 mo old, broad access), Osmantic/ODS (new org, custom license add-on, unsigned main-branch installer).
