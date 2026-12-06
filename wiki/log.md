@@ -200,3 +200,5 @@
 2026-11-21 — Registered 4 OSS repos vetted from the "9 free GitHub repos" video (slop-monster, power-design, astryx, claude-code-game-studios; all MIT, licenses checked via GitHub API). Shallow-cloned to D:/navakanth001/tools; doctor: 3 READY, astryx NEEDS_DEPS (npm install pending); total 26/38 usable.
 
 2026-12-05 — Validated 13 repos from a "Top 10 + bonus GitHub repos" list via GitHub API (all real, active, permissive). Registered plannotator (Apache-2.0 OR MIT) and ag-ui (MIT), shallow-cloned to D:/navakanth001/tools; doctor: both NEEDS_DEPS (npm install deferred until used); total 26/40 usable. Already present: last30days, open-code-review, chrome-devtools-mcp, Stitch MCP, astryx. Deferred: n8n-io/nod (2.5 mo old, broad access), Osmantic/ODS (new org, custom license add-on, unsigned main-branch installer).
+
+2026-12-06 — Added `oss-tool-activate` skill (canonical ~/.claude/skills, junctions in Gemini + .agents roots) and `activate_when`/`activate` registry fields for plannotator and ag-ui, so registered tools are activated on demand per project, not pre-installed. Doctor unchanged: 26/40 usable.
