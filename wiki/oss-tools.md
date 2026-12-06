@@ -15,6 +15,13 @@ python scripts/oss_doctor.py --strict      # exit 1 if anything is not usable (f
 - **Doctor:** [scripts/oss_doctor.py](../scripts/oss_doctor.py). Stdlib only. It never prints secret values, only whether a key is set.
 - **PoC suite:** `D:\navakanth001\open-source-pocs\` (35 scoped PoCs, `report.json`). The doctor summarises it but doesn't copy it. "Verified" there means the PoC passed in a sandbox. It does not mean the tool is wired into an app. To depend on a PoC tool, promote it into the registry first.
 
+## Activating a tool when a project needs it
+
+Vetted tools are cloned but not installed: installing runs third-party code, so it waits until a project asks. The `oss-tool-activate` skill (`~/.claude/skills/oss-tool-activate`, linked into the Gemini and `.agents` roots) handles that step. It matches the need against each entry's `use_for` / `activate_when` fields, checks the doctor, follows the entry's `activate` field, asks before running installers, then verifies and logs to [log.md](log.md).
+
+- `activate_when`: phrases that mean a project needs this tool.
+- `activate`: how the tool is actually used. Often this is **not** `npm install` in the clone. Plannotator is a Claude Code plugin plus a binary, and AG-UI is `@ag-ui/*` packages installed in the target app. When you first activate a tool that has no `activate` field, add one.
+
 ## Status meanings
 
 | Status | Meaning |
