@@ -31,6 +31,8 @@
     {"id": "claude-code-game-studios", "category": "agents", "kind": "repo", "path": "D:/navakanth001/tools/Claude-Code-Game-Studios", "upstream": "Donchitos/Claude-Code-Game-Studios", "use_for": "49-agent game dev studio. MIT. Install per game project only, not globally (context cost)"},
     {"id": "plannotator", "category": "quality", "kind": "repo", "path": "D:/navakanth001/tools/plannotator", "upstream": "backnotprop/plannotator", "use_for": "Visually review/annotate a coding agent's plan before it executes (plan-audit gate). Apache-2.0 OR MIT"},
     {"id": "ag-ui", "category": "agents", "kind": "repo", "path": "D:/navakanth001/tools/ag-ui", "upstream": "ag-ui-protocol/ag-ui", "use_for": "Agent-User Interaction protocol: stream agent state/events into a frontend. MIT. Use when building agent UIs"},
+    {"id": "botdirectory", "category": "agents", "kind": "repo", "path": "D:/navakanth001/tools/botdirectory.ai", "upstream": "elie222/botdirectory.ai", "use_for": "Copy-paste prompts for scheduled agent bots (bots/*.md: triage, briefings, SEO). MIT. Community-submitted: read each prompt before pasting into an agent"},
+    {"id": "learn-from-open-source", "category": "docs", "kind": "repo", "path": "D:/navakanth001/tools/learn-from-open-source", "upstream": "elie222/learn-from-open-source", "use_for": "Curated list of OSS codebases worth reading to learn real-world patterns. MIT. List last updated 2024-04"},
 
     {"id": "mcp-notebooklm", "category": "mcp", "kind": "mcp", "config": "repo", "server": "notebooklm", "use_for": "Push notes/transcripts into NotebookLM"},
     {"id": "mcp-firecrawl", "category": "mcp", "kind": "mcp", "config": "repo", "server": "firecrawl", "use_for": "Web search/crawl to clean markdown"},
