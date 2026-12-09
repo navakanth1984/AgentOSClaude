@@ -12,6 +12,7 @@ python scripts/oss_doctor.py --strict      # exit 1 if anything is not usable (f
 ```
 
 - **Registry (source of truth):** [oss-tools-registry.json](oss-tools-registry.json). To add a tool, add one entry there and re-run the doctor. Never hand-write a status in prose: the doctor computes it.
+- **Vet before adding:** `python scripts/oss_vet.py owner/repo [more…]` ([scripts/oss_vet.py](../scripts/oss_vet.py)) checks license (including extra non-commercial terms), age, archive state and whether the repo is already registered, then says PASS / DEFER / REVIEW / REJECT / ALREADY. It can't judge usefulness or how much access a tool needs; those are still your call, especially on DEFER.
 - **Doctor:** [scripts/oss_doctor.py](../scripts/oss_doctor.py). Stdlib only. It never prints secret values, only whether a key is set.
 - **PoC suite:** `D:\navakanth001\open-source-pocs\` (35 scoped PoCs, `report.json`). The doctor summarises it but doesn't copy it. "Verified" there means the PoC passed in a sandbox. It does not mean the tool is wired into an app. To depend on a PoC tool, promote it into the registry first.
 
