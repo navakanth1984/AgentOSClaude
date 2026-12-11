@@ -22,6 +22,8 @@
     {"id": "openshorts", "category": "media", "kind": "repo", "path": "D:/navakanth001/tools/openshorts/openshorts-src", "upstream": "mutonby/openshorts", "use_for": "Shorts generation"},
     {"id": "presenton", "category": "docs", "kind": "repo", "path": "D:/navakanth001/tools/presenton/presenton-src", "upstream": "presenton/presenton", "use_for": "AI presentation generator"},
     {"id": "rea", "category": "dev", "kind": "repo", "path": "D:/navakanth001/tools/rea", "upstream": "morluto/rea", "use_for": "Reverse-engineer legacy UIs into React/Tailwind"},
+    {"id": "rea-video", "category": "media", "kind": "repo", "path": "D:/navakanth001/tools/rea-video", "upstream": "JuneYaooo/rea-video", "requires": ["ffmpeg"], "use_for": "Reverse-engineer a video shot by shot (filmed/AI/coded) + remake plan. Deps live in the uv tool env, not the clone; set PYTHONUTF8=1 on Windows"},
+    {"id": "rea-video-cli", "category": "media", "kind": "binary", "binary": "rea-video", "use_for": "rea-video CLI (uv tool install, Python 3.12)"},
     {"id": "ecc", "category": "dev", "kind": "repo", "path": "D:/navakanth001/tools/ECC", "upstream": "affaan-m/ECC", "use_for": "Agent harness: effect refusal, fixture replay"},
     {"id": "clodex", "category": "dev", "kind": "repo", "path": "D:/navakanth001/tools/clodex", "upstream": "Aotricx/Clodex", "requires": ["go"], "use_for": "Go-based coding-agent tool"},
     {"id": "dify", "category": "agents", "kind": "repo", "path": "D:/navakanth001/tools/dify/dify-src", "upstream": "langgenius/dify", "requires": ["docker"], "use_for": "LLM app/workflow platform"},
