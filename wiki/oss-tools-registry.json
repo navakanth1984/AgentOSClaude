@@ -51,6 +51,24 @@
     {"id": "ffmpeg", "category": "runtime", "kind": "binary", "binary": "ffmpeg", "use_for": "Media pipelines"},
     {"id": "uv", "category": "runtime", "kind": "binary", "binary": "uv", "use_for": "Python envs for tool installs"},
     {"id": "docker", "category": "runtime", "kind": "binary", "binary": "docker", "use_for": "Needed by Postiz, Dify, creator_stack self-hosting"},
-    {"id": "ollama", "category": "runtime", "kind": "binary", "binary": "ollama", "use_for": "Needed by mcp-local-llm"}
+    {"id": "ollama", "category": "runtime", "kind": "binary", "binary": "ollama", "use_for": "Needed by mcp-local-llm"},
+
+    {"id": "fabric-toolbox", "category": "data", "kind": "repo", "path": "D:/navakanth001/tools/fabric-toolbox", "upstream": "microsoft/fabric-toolbox", "use_for": "Fabric migration tools (DataFactory migration assistant, assessment, copy-warehouse, DFG2 accelerator) + FUAM monitoring; no releases, pin a SHA"},
+    {"id": "sqlglot", "category": "data", "kind": "repo", "path": "D:/navakanth001/tools/sqlglot", "upstream": "tobymao/sqlglot", "use_for": "SQL transpiler with tsql/fabric/spark/databricks dialects; already used by fabric-e2e-solution Oracle harness"},
+    {"id": "dacfx", "category": "data", "kind": "repo", "path": "D:/navakanth001/tools/DacFx", "upstream": "microsoft/DacFx", "use_for": "SqlPackage / SQL projects: schema extract and schema-as-code for warehouse migration", "requires": ["dotnet"]},
+    {"id": "dbatools", "category": "data", "kind": "repo", "path": "D:/navakanth001/tools/dbatools", "upstream": "dataplat/dbatools", "use_for": "SQL Server inventory and instance migration (PowerShell), source side of SQL -> Fabric", "requires": ["pwsh"]},
+    {"id": "dbt-fabric", "category": "data", "kind": "repo", "path": "D:/navakanth001/tools/dbt-fabric", "upstream": "microsoft/dbt-fabric", "use_for": "dbt adapter for Fabric Warehouse"},
+    {"id": "dbt-fabricspark", "category": "data", "kind": "repo", "path": "D:/navakanth001/tools/dbt-fabricspark", "upstream": "microsoft/dbt-fabricspark", "use_for": "dbt adapter for Fabric Lakehouse (Spark)"},
+    {"id": "delta-rs", "category": "data", "kind": "repo", "path": "D:/navakanth001/tools/delta-rs", "upstream": "delta-io/delta-rs", "use_for": "Delta Lake read/write from Python without Spark; parity checks ADB vs OneLake"},
+    {"id": "fabric-cicd", "category": "data", "kind": "repo", "path": "D:/navakanth001/tools/fabric-cicd", "upstream": "microsoft/fabric-cicd", "use_for": "Deploy Fabric workspace items across environments; already pinned on fabric-e2e-solution chore/pin-fabric-cicd"},
+    {"id": "fabric-cli", "category": "data", "kind": "repo", "path": "D:/navakanth001/tools/fabric-cli", "upstream": "microsoft/fabric-cli", "use_for": "Official Fabric CLI (fab) for scripted workspace ops"},
+    {"id": "terraform-provider-fabric", "category": "data", "kind": "repo", "path": "D:/navakanth001/tools/terraform-provider-fabric", "upstream": "microsoft/terraform-provider-fabric", "use_for": "Terraform IaC for Fabric capacities, workspaces, items (MPL-2.0)", "requires": ["terraform"]},
+    {"id": "semantic-link-labs", "category": "data", "kind": "repo", "path": "D:/navakanth001/tools/semantic-link-labs", "upstream": "microsoft/semantic-link-labs", "use_for": "sempy_labs notebook library for semantic-model and admin automation in Fabric (0.x, pin version)"},
+    {"id": "tabular-editor-2", "category": "data", "kind": "repo", "path": "D:/navakanth001/tools/TabularEditor", "upstream": "TabularEditor/TabularEditor", "use_for": "Tabular Editor 2 CLI + Best Practice Analyzer for semantic models in CI", "requires": ["dotnet"]},
+    {"id": "data-api-builder", "category": "data", "kind": "repo", "path": "D:/navakanth001/tools/data-api-builder", "upstream": "Azure/data-api-builder", "use_for": "REST/GraphQL/MCP endpoints over Azure SQL and other databases", "requires": ["dotnet"]},
+    {"id": "azure-datafactory-samples", "category": "data", "kind": "repo", "path": "D:/navakanth001/tools/Azure-DataFactory", "upstream": "Azure/Azure-DataFactory", "use_for": "ADF templates/samples (MIT); reference for mapping ADF pipelines to Fabric Data Factory"},
+    {"id": "databricks-sdk-py", "category": "data", "kind": "repo", "path": "D:/navakanth001/tools/databricks-sdk-py", "upstream": "databricks/databricks-sdk-py", "use_for": "Databricks SDK for Python (Apache-2.0) for Azure Databricks automation"},
+    {"id": "mlops-stacks", "category": "data", "kind": "repo", "path": "D:/navakanth001/tools/mlops-stacks", "upstream": "databricks/mlops-stacks", "use_for": "Databricks MLOps project template (Apache-2.0)"},
+    {"id": "delta", "category": "data", "kind": "repo", "path": "D:/navakanth001/tools/delta", "upstream": "delta-io/delta", "use_for": "Delta Lake core (Apache-2.0): table format shared by Fabric and Azure Databricks"}
   ]
 }
