@@ -121,7 +121,7 @@ Verdict meanings: **Adopt** = integrate now; **Adopt (scoped)** = only inside th
   may have been missed.
 
 ## Action / Next Steps
-- [ ] Register the Adopt set in `wiki/oss-tools-registry.json` (shallow-clone, then `scripts/oss_doctor.py`)
+- [x] Registered the 17 unscoped Adopt repos in `wiki/oss-tools-registry.json` (category `data`) on 2026-12-13. Not registered: microsoft/mcp (already a desktop-app connector the doctor cannot see) and the Databricks-License repos, which are Adopt (scoped) only.
 - [ ] Trial `skills-for-fabric` and `powerbi-modeling-mcp` against a dev workspace only
 - [ ] Teach `scripts/oss_vet.py` to recognize the Databricks License as "scoped" instead of REVIEW
 
