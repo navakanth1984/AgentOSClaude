@@ -33,6 +33,7 @@
 - [NAC Changelog](CHANGELOG.md) — one line per dated milestone.
 - [NAC Next Steps](nac-next-steps.md) — historical session-by-session handoffs (journal, not live status — see CURRENT.md instead).
 - [Microsoft Fabric (DP-700)](fabric-dp700.md) — Fabric data-engineering study stack.
+- [Fabric / Azure / Databricks OSS audit](2026-12-13-fabric-azure-databricks-oss-audit.md) — 38 repos vetted live (license, activity, releases) with Adopt/Monitor/Skip verdicts for Fabric migration, CI/CD and ADB.
 - [KB Sync Test](sync-test.md) — Canary verification page for Claude & Antigravity.
 
 
