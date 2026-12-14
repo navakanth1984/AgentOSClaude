@@ -16,6 +16,7 @@
 - [Nth Absolute Cinema](nth-absolute-cinema.md) — AI filmmaking Creative OS; five-graph compiler architecture; lives at `E:\nth-absolute-cinema\`, portable/hardware-adaptive by design.
 - [OKF Bundle Generator](okf-bundle-generator.md) — Completed tool: DB schema → linked Markdown knowledge bundle.
 - [Design Extraction Workflow](design-extraction-workflow.md) — Standard practice: extract a design blueprint from a reference site (evidence-gated, anti-hallucination) and apply it to a new design; mirrored across all AI tools.
+- [OSS Tools Registry](oss-tools.md) — One registry of open-source tools kept ready for future apps + `scripts/oss_doctor.py` that reports real readiness (READY / NEEDS_DEPS / BLOCKED / EXPOSED).
 - [NotebookLM Bridge](notebooklm-bridge.md) — Direct-API integration with NotebookLM (no browser automation).
 - [Karpathy Mandates](karpathy-mandates.md) — Four execution principles governing all AI work here.
 - [Workspace Productivity Upgrades](antigravity-upgrades.md) — Integration of four productivity upgrades (Roast, Verification, Handoff, Goals) into the self-improving KB.
@@ -32,6 +33,7 @@
 - [NAC Changelog](CHANGELOG.md) — one line per dated milestone.
 - [NAC Next Steps](nac-next-steps.md) — historical session-by-session handoffs (journal, not live status — see CURRENT.md instead).
 - [Microsoft Fabric (DP-700)](fabric-dp700.md) — Fabric data-engineering study stack.
+- [Fabric / Azure / Databricks OSS audit](2026-12-13-fabric-azure-databricks-oss-audit.md) — 38 repos vetted live (license, activity, releases) with Adopt/Monitor/Skip verdicts for Fabric migration, CI/CD and ADB.
 - [KB Sync Test](sync-test.md) — Canary verification page for Claude & Antigravity.
 
 
