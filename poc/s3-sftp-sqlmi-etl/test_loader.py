@@ -203,3 +203,25 @@ def test_sftp_with_quoted_tilde_field(db, tmp_path, monkeypatch):
         loop.call_soon_threadsafe(srv.close)      # asyncio objects belong to the loop thread
         loop.call_soon_threadsafe(loop.stop)
     assert final(db) == [("8", "8.00", "NEW~HOLD")]
+
+
+def put(path, body, mtime):
+    path.write_text(HEAD + body)
+    os.utime(path, (mtime, mtime))
+
+
+def test_a_partner_putting_the_old_content_back_is_applied(db, tmp_path):
+    for body, mtime in (("1|1|usd|A\n", 1_000_000), ("1|2|usd|B\n", 2_000_000), ("1|1|usd|A\n", 3_000_000)):
+        put(tmp_path / "feed.csv", body, mtime)
+        loader.run(db, feed(tmp_path))
+    assert final(db) == [("1", "1.00", "A")]
+
+
+def test_an_identical_re_upload_is_newer_than_a_file_arriving_with_it(db, tmp_path):
+    put(tmp_path / "a.csv", "1|1|usd|A\n", 1_000_000)
+    loader.run(db, feed(tmp_path))
+    put(tmp_path / "a.csv", "1|1|usd|A\n", 3_000_000)
+    put(tmp_path / "b.csv", "1|2|usd|B\n", 2_000_000)
+    loader.run(db, feed(tmp_path))
+    assert final(db) == [("1", "1.00", "A")]
+    assert list(loader.run(db, feed(tmp_path)).values()) == ["skipped", "skipped"]

@@ -27,7 +27,8 @@ class Feed:
 
 
 def _utc(epoch_seconds: float) -> datetime:
-    return datetime.fromtimestamp(epoch_seconds, timezone.utc).replace(tzinfo=None)
+    t = datetime.fromtimestamp(epoch_seconds, timezone.utc).replace(tzinfo=None)
+    return t.replace(microsecond=t.microsecond // 1000 * 1000)   # DATETIME2(3): must compare equal when re-read
 
 
 def list_files(feed: Feed):
@@ -94,13 +95,16 @@ def load_file(conn, feed: Feed, source_path: str, data: bytes, modified: datetim
     cur = conn.cursor()
     key = (feed.customer_id, source_path, digest)
     where = "customer_id = ? AND source_path = ? AND sha256 = ?"
-    found = cur.execute(f"SELECT file_id, status FROM etl.file_ledger WHERE {where}", key).fetchone()
-    if found and found[1] == "promoted":
-        return "skipped"
+    found = cur.execute(f"SELECT file_id, status, file_time FROM etl.file_ledger WHERE {where}", key).fetchone()
     if not found:
         cur.execute("INSERT etl.file_ledger (customer_id, source_path, sha256, file_time) VALUES (?, ?, ?, ?)",
                     (*key, modified))
-        found = cur.execute(f"SELECT file_id, status FROM etl.file_ledger WHERE {where}", key).fetchone()
+        found = cur.execute(f"SELECT file_id, status, file_time FROM etl.file_ledger WHERE {where}", key).fetchone()
+    elif modified > found[2]:     # same content uploaded again: it is now the newest version, apply it again
+        cur.execute("UPDATE etl.file_ledger SET status = 'loading', file_time = ? WHERE file_id = ?",
+                    (modified, found[0]))
+    elif found[1] == "promoted":
+        return "skipped"
     file_id = found[0]
 
     cur.execute("DELETE stg.orders_raw WHERE file_id = ?", (file_id,))   # leftovers of a failed attempt

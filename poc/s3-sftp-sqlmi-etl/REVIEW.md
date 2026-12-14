@@ -58,7 +58,7 @@ Worth knowing for a land-in-Blob design: on SQL MI, `BULK INSERT` and `OPENROWSE
 
 Files: [loader.py](loader.py), [schema.sql](schema.sql), [test_loader.py](test_loader.py).
 
-- A ledger keyed on customer, path and content hash decides what is new, instead of a timestamp watermark.
+- A ledger keyed on customer, path and content hash decides what is new, instead of a timestamp watermark. The same content uploaded again with a later modification time is applied again, so a partner can revert a file.
 - A file stays `loading` until the procedure commits, so a rerun redoes it.
 - Wrong field count, blank key, unparsable amount and over-long values go to `etl.rejects`.
 - A missing or repeated required column fails that file; the others still load.
@@ -66,7 +66,7 @@ Files: [loader.py](loader.py), [schema.sql](schema.sql), [test_loader.py](test_l
 - The last line wins inside a file. Across files, an older source file never overwrites a row written by a newer one, so a retry or late arrival is safe.
 - One loader per customer at a time.
 
-**Verified:** 12 end-to-end tests pass; 13 mutations chosen by the author are all caught (this is not full mutation coverage). 200,000 rows loaded and merged in about 5 s on a warm LocalDB. The first run after a restart took 37 s, and one run took 78 s; the procedure was the slow step and the cause is not established.
+**Verified:** 14 end-to-end tests pass; the author's chosen mutations are all caught (this is not full mutation coverage). 200,000 rows loaded and merged in about 5 s on a warm LocalDB. The first run after a restart took 37 s, and one run took 78 s; the procedure was the slow step and the cause is not established.
 
 ```powershell
 pip install -r poc/s3-sftp-sqlmi-etl/requirements.txt
@@ -86,7 +86,7 @@ pytest poc/s3-sftp-sqlmi-etl/test_loader.py
 
 ## Before production
 
-1. **Check the ordering rule.** "Newer" is the file's modification time at the source (S3 upload time, SFTP mtime). If a partner re-uploads old data, use a business date from the file instead.
+1. **Check the ordering rule.** "Newer" is the file's modification time at the source (S3 upload time, SFTP mtime). A re-upload of old data, or a bulk copy that resets modification times, counts as newer and is applied again. If that can happen, use a business date from the file instead.
 2. **Decide the blank and reject rules** (the `YOUR CALL` comment in `schema.sql`). You may want blank to clear a value, or a file to fail above some reject percentage.
 3. **Archive processed files.** Every run downloads every file to hash it.
 4. **Large files:** each file is held in memory. Above a few hundred MB, bulk copy in batches.
