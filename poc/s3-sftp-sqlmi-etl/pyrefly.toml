@@ -1,0 +1,4 @@
+# Own environment, so the type check sees the real packages:
+#   py -3.12 -m venv .venv ; .venv\Scripts\pip install -r requirements.txt
+search-path = ["."]
+python-interpreter-path = ".venv/Scripts/python.exe"
