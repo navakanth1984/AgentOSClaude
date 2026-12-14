@@ -1,0 +1,7 @@
+mssql-python>=1.19
+boto3
+paramiko>=3.5,<5   # 5.x not tried
+# tests
+pytest
+moto[s3]
+asyncssh
